@@ -6,15 +6,111 @@
     <meta name="description" content="Claude Code ワークショップで作成したHello Worldページ">
     <title>Hello World</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>Hello World</h1>
-        <p class="subtitle">ようこそ、Claude Code ワークショップへ</p>
-        <div class="info">
-            <p>このページは <strong>Vercel</strong> にデプロイされています</p>
-            <p class="emoji">🎉</p>
+    <div class="noise"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <div class="cursor-follower"></div>
+
+    <main class="container">
+        <div class="content">
+            <p class="overline">
+                <span class="dot"></span>
+                Claude Code Workshop
+            </p>
+
+            <h1 class="title">
+                <span class="title-line">
+                    <span class="title-word">Hello</span>
+                </span>
+                <span class="title-line">
+                    <span class="title-word">World</span>
+                    <span class="title-accent">.</span>
+                </span>
+            </h1>
+
+            <p class="description">
+                ようこそ、未来のWeb開発へ。<br>
+                <span class="highlight">Vercel</span> にデプロイされています。
+            </p>
+
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary">
+                    <span class="btn-text">Explore</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    <span class="btn-text">Learn More</span>
+                </a>
+            </div>
         </div>
-    </div>
+
+        <div class="decoration">
+            <div class="glow-sphere">
+                <div class="sphere-inner"></div>
+                <div class="sphere-ring"></div>
+                <div class="sphere-particles">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-line"></div>
+        <p>Built with Claude Code</p>
+    </footer>
+
+    <script>
+        // Cursor follower
+        const cursor = document.querySelector('.cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover effects for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                cursor.style.opacity = '0.5';
+            });
+            btn.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.opacity = '1';
+            });
+        });
+
+        // Parallax orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.gradient-orb');
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            orbs.forEach((orb, i) => {
+                const speed = (i + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
 </body>
 </html>
